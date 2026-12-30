@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JavaScript syntax
+        run: node --check popup.js
+      - name: Validate manifest.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            if (manifest.manifest_version !== 3) {
+              throw new Error("manifest_version must be 3");
+            }
+            const files = [];
+            if (manifest.action?.default_popup) files.push(manifest.action.default_popup);
+            for (const f of files) {
+              if (!fs.existsSync(f)) {
+                throw new Error("Missing referenced file: " + f);
+              }
+            }
+            console.log("manifest.json valid; verified files:", files.join(", "));
+          '

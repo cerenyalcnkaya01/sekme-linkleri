@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Sekme Linkleri",
+  "version": "1.0",
+  "description": "Açık sekmelerin linklerini tek bir .txt dosyasına kaydeder veya panoya kopyalar.",
+  "permissions": ["tabs", "downloads"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Sekme Linkleri"
+  }
+}

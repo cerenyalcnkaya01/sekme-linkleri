@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: system-ui, sans-serif; width: 240px; margin: 12px; font-size: 13px; }
+    h1 { font-size: 14px; margin: 0 0 10px; }
+    label { display: block; margin: 4px 0; cursor: pointer; }
+    button { width: 100%; padding: 8px; margin-top: 8px; border: 0; border-radius: 6px;
+             background: #1a73e8; color: #fff; font-size: 13px; cursor: pointer; }
+    button.ikincil { background: #e8eaed; color: #202124; }
+    #durum { margin-top: 8px; min-height: 16px; color: #188038; }
+  </style>
+</head>
+<body>
+  <h1>Sekme Linkleri</h1>
+
+  <label><input type="radio" name="kapsam" value="pencere" checked> Sadece bu pencere</label>
+  <label><input type="radio" name="kapsam" value="hepsi"> Tüm pencereler</label>
+  <label><input type="checkbox" id="baslik"> Sayfa başlıklarını da ekle</label>
+
+  <button id="indir">.txt olarak indir</button>
+  <button id="kopyala" class="ikincil">Panoya kopyala</button>
+  <div id="durum"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
